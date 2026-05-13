@@ -31,6 +31,7 @@ import com.easyentry.app.ui.common.ConfirmationDialog
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    onNavigateToBackup: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val showSnackBar by viewModel.showSnackBar.collectAsState()
@@ -82,6 +83,29 @@ fun SettingsScreen(
                     checked = showSnackBar,
                     onCheckedChange = { viewModel.setShowSnackBar(it) }
                 )
+            }
+            HorizontalDivider()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_backup),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_backup_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                OutlinedButton(onClick = onNavigateToBackup) {
+                    Text(stringResource(R.string.open))
+                }
             }
             HorizontalDivider()
             Row(
