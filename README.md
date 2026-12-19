@@ -42,3 +42,7 @@ Falls mehrere Geräte gruppiert werden sollen, kann dies über die Gruppenverwal
 
 ## Neues Release erstellen
 Unter *Actions → Release → Run workflow* den Versionssprung wählen: `patch` für Fehlerbehebungen, `minor` für neue Funktionen, `major` für größere Umbrüche. Der Workflow führt die Unit-Tests aus, baut die signierte APK, setzt den Tag `vX.Y.Z` und veröffentlicht das Release mit automatisch erzeugten Release-Notes. Releases werden nur von `main` erstellt; mit *Als Vorabversion markieren* entsteht eine Vorabversion zum Testen.
+
+## Lizenz
+
+MIT – siehe [LICENSE](LICENSE).
